@@ -1,14 +1,18 @@
 import express from "express";
 import cors from "cors";
+import dotenv from "dotenv";
 import { MongoClient } from "mongodb";
 
-// MongoDB
-const url =
-  "mongodb+srv://reimerno_db_user:Lk4o9RZi5WjXe0As@cluster0.zuapocx.mongodb.net/";
-const dbName = "cs3870db";
-const collection = "contacts";
-const client = new MongoClient(url);
-const db = client.db(dbName);
+dotenv.config();
+
+
+// MongoDB configuration
+const MONGO_URI = process.env.MONGO_URI;
+const DBNAME = process.env.DBNAME;
+const COLLECTION = process.env.COLLECTION;
+
+const client = new MongoClient(MONGO_URI);
+const db = client.db(DBNAME);
 
 // Create Express app
 const app = express();
